@@ -35,8 +35,8 @@ gerar_tags_da_receita:
     relevantes que categorizem o prato. Considere: tipo de cozinha (brasileira, italiana,
     etc.), ocasiao (almoco, jantar, festa), dificuldade, tempo de preparo, restricoes
     alimentares (vegano, sem gluten), e outras caracteristicas importantes.'
-  expected_output: Lista de tags separadas por virgulas, relevantes para categorizar
-    e facilitar a busca da receita.
+  expected_output: Lista de tags separadas por virgulas, somente uma palavra por tag, relevantes para categorizar
+    e facilitar a busca da receita, entre 6 e 10 tags.
   agent: gerador_de_tags
 
 converter_medidas_dos_ingredientes:
@@ -49,36 +49,34 @@ converter_medidas_dos_ingredientes:
     - Pacotes/latas para peso em gramas
     - Unidades para gramas quando aplicavel
 
-    Mantenha a precisao e indique sempre a unidade final ao lado da quantidade.
+    Mantenha a precisao.
   expected_output: Lista de ingredientes com todas as medidas convertidas para unidades
-    padrao (gramas, ml, unidades), mantendo a precisao original das quantidades.
+    padrao (gramas, ml, unidades).
   agent: conversor_de_medidas_culinarias
   context:
     - extrair_ingredientes_da_receita
 
-gerar_imagem_da_receita:
-  description: |-
-    Com base no titulo e descricao da receita extraidos, crie uma imagem atraente e realistica do prato final. A imagem deve:
-    - Mostrar o prato pronto de forma apetitosa
-    - Destacar os ingredientes principais visualmente
-    - Ter estilo de fotografia culinaria profissional
-    - Usar iluminacao natural e apresentacao elegante
-
-    Use o titulo e a descricao para guiar a criacao da imagem.
-  expected_output: Uma imagem de alta qualidade representando o prato final da receita,
-    com estilo fotografico profissional e apresentacao atraente.
-  agent: gerador_de_imagem_culinaria
-  context:
-    - extrair_titulo_da_receita
-    - extrair_descricao_da_receita
+# gerar_imagem_da_receita:
+#   description: |-
+#     Com base no titulo e descricao da receita extraidos, crie uma imagem atraente e realistica do prato final. A imagem deve:
+#     - Mostrar o prato pronto de forma apetitosa
+#     - Destacar os ingredientes principais visualmente
+#     - Ter estilo de fotografia culinaria profissional
+#     - Usar iluminacao natural e apresentacao elegante
+#
+#     Use o titulo e a descricao para guiar a criacao da imagem.
+#   expected_output: Uma imagem de alta qualidade representando o prato final da receita,
+#     com estilo fotografico profissional e apresentacao atraente.
+#   agent: gerador_de_imagem_culinaria
+#   context:
+#     - extrair_titulo_da_receita
+#     - extrair_descricao_da_receita
 
 compilar_receita_final:
   description: |-
     Organize todas as informacoes processadas em um documento markdown final bem estruturado com o seguinte formato:
 
     # [Titulo da Receita]
-
-    ![Imagem da receita](caminho/para/imagem)
 
     ## Descricao
     [Breve descricao do prato]
@@ -93,7 +91,7 @@ compilar_receita_final:
     [Tags relevantes separadas por virgulas]
 
     Certifique-se de que o markdown esteja bem formatado e facil de ler.
-  expected_output: Documento markdown completo e bem formatado contendo titulo, imagem,
+  expected_output: Documento markdown completo e bem formatado contendo titulo,
     descricao, ingredientes com medidas padronizadas, modo de preparo e tags.
   agent: compilador_de_receitas
   context:
@@ -102,4 +100,3 @@ compilar_receita_final:
     - converter_medidas_dos_ingredientes
     - extrair_modo_de_preparo_da_receita
     - gerar_tags_da_receita
-    - gerar_imagem_da_receita

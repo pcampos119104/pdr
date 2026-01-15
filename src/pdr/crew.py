@@ -3,7 +3,7 @@ import os
 from crewai import LLM
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
-from crewai_tools import DallETool
+# from crewai_tools import DallETool
 
 
 @CrewBase
@@ -23,28 +23,28 @@ class ProcessadorDeReceitasCrewaiCrew:
             max_rpm=None,
             max_execution_time=None,
             llm=LLM(
-                model="ollama/qwen3:14b",
+                model="ollama/qwen2.5:14b",
                 temperature=0.7,
             ),
         )
 
-    @agent
-    def gerador_de_imagem_culinaria(self) -> Agent:
-        return Agent(
-            config=self.agents_config["gerador_de_imagem_culinaria"],
-            tools=[DallETool()],
-            reasoning=False,
-            max_reasoning_attempts=None,
-            inject_date=True,
-            allow_delegation=False,
-            max_iter=25,
-            max_rpm=None,
-            max_execution_time=None,
-            llm=LLM(
-                model="ollama/qwen3:14b",
-                temperature=0.7,
-            ),
-        )
+    # @agent
+    # def gerador_de_imagem_culinaria(self) -> Agent:
+    #     return Agent(
+    #         config=self.agents_config["gerador_de_imagem_culinaria"],
+    #         tools=[DallETool()],
+    #         reasoning=False,
+    #         max_reasoning_attempts=None,
+    #         inject_date=True,
+    #         allow_delegation=False,
+    #         max_iter=25,
+    #         max_rpm=None,
+    #         max_execution_time=None,
+    #         llm=LLM(
+    #             model="ollama/qwen2.5:14b",
+    #             temperature=0.7,
+    #         ),
+    #     )
 
     @agent
     def compilador_de_receitas(self) -> Agent:
@@ -59,7 +59,7 @@ class ProcessadorDeReceitasCrewaiCrew:
             max_rpm=None,
             max_execution_time=None,
             llm=LLM(
-                model="ollama/qwen3:14b",
+                model="ollama/qwen2.5:14b",
                 temperature=0.7,
             ),
         )
@@ -77,7 +77,7 @@ class ProcessadorDeReceitasCrewaiCrew:
             max_rpm=None,
             max_execution_time=None,
             llm=LLM(
-                model="ollama/qwen3:14b",
+                model="ollama/qwen2.5:14b",
                 temperature=0.7,
             ),
         )
@@ -95,7 +95,7 @@ class ProcessadorDeReceitasCrewaiCrew:
             max_rpm=None,
             max_execution_time=None,
             llm=LLM(
-                model="ollama/qwen3:14b",
+                model="ollama/qwen2.5:14b",
                 temperature=0.7,
             ),
         )
@@ -113,7 +113,7 @@ class ProcessadorDeReceitasCrewaiCrew:
             max_rpm=None,
             max_execution_time=None,
             llm=LLM(
-                model="ollama/qwen3:14b",
+                model="ollama/qwen2.5:14b",
                 temperature=0.7,
             ),
         )
@@ -131,7 +131,7 @@ class ProcessadorDeReceitasCrewaiCrew:
             max_rpm=None,
             max_execution_time=None,
             llm=LLM(
-                model="ollama/qwen3:14b",
+                model="ollama/qwen2.5:14b",
                 temperature=0.7,
             ),
         )
@@ -149,7 +149,7 @@ class ProcessadorDeReceitasCrewaiCrew:
             max_rpm=None,
             max_execution_time=None,
             llm=LLM(
-                model="ollama/qwen3:14b",
+                model="ollama/qwen2.5:14b",
                 temperature=0.7,
             ),
         )
@@ -196,12 +196,12 @@ class ProcessadorDeReceitasCrewaiCrew:
             markdown=False,
         )
 
-    @task
-    def gerar_imagem_da_receita(self) -> Task:
-        return Task(
-            config=self.tasks_config["gerar_imagem_da_receita"],
-            markdown=False,
-        )
+    # @task
+    # def gerar_imagem_da_receita(self) -> Task:
+    #     return Task(
+    #         config=self.tasks_config["gerar_imagem_da_receita"],
+    #         markdown=False,
+    #     )
 
     @task
     def compilar_receita_final(self) -> Task:
@@ -218,7 +218,7 @@ class ProcessadorDeReceitasCrewaiCrew:
             tasks=self.tasks,  # Automatically created by the @task decorator
             process=Process.sequential,
             verbose=True,
-            chat_llm=LLM(model="ollama/qwen3:14b"),
+            chat_llm=LLM(model="ollama/qwen2.5:14b"),
         )
 
     def _load_response_format(self, name):
